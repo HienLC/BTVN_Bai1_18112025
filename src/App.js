@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Login from './components/Login';
+import ListSV from './components/ListSV';
+
+const ProtectedRoute = ({ children, isLoggedIn }) => {
+    if (!isLoggedIn) {
+        return <Navigate to="/login" replace />;
+    }
+    return children;
+};
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [isLoggedIn, setIsLoggedIn] = useState(
+        localStorage.getItem('isAuthenticated') === 'true'
+    );
+
+    return (
+        <div className="app-container">
+            <Routes>
+                <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+                
+                <Route path="/" element={<Navigate to={isLoggedIn ? "/listSV" : "/login"} replace />} />
+                
+                <Route
+                    path="/listSV"
+                    element={
+                        <ProtectedRoute isLoggedIn={isLoggedIn}>
+                            <ListSV setIsLoggedIn={setIsLoggedIn} />
+                        </ProtectedRoute>
+                    }
+                />
+                
+                <Route path="*" element={<h1>404 - Không tìm thấy trang</h1>} />
+            </Routes>
+        </div>
+    );
 }
 
 export default App;
