@@ -1,26 +1,26 @@
 export const initialStudents = [
     {
         id: 1,
-        tenSV: "Nguyen Van A",
+        tenSV: "Nguyễn Văn A",
         namSinh: "20/10/2001",
         gioiTinh: "Nam",
-        monHoc: ["Toan"],
+        monHoc: ["Toán"],
         lop: "A"
     },
     {
         id: 2,
-        tenSV: "Nguyen Van B",
+        tenSV: "Nguyễn Văn B",
         namSinh: "21/04/2004",
-        gioiTinh: "Nu",
-        monHoc: ["Ly"],
+        gioiTinh: "Nữ",
+        monHoc: ["Lý"],
         lop: "B"
     },
     {
         id: 3,
-        tenSV: "Nguyen Van C",
+        tenSV: "Nguyễn Văn C",
         namSinh: "10/05/1993",
         gioiTinh: "Nam",
-        monHoc: ["Hoa"],
+        monHoc: ["Hóa"],
         lop: "C"
     },
 ];

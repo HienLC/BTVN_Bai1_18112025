@@ -53,7 +53,7 @@ function ListSV({ setIsLoggedIn }) {
     return (
         <div className="list-sv-page">
             <div className="header-actions">
-                <h1>📚 Quản lý SV</h1>
+                <h1>Quản lý SV</h1>
                 <button onClick={handleLogout} className="btn-logout">Đăng xuất</button>
             </div>
             
